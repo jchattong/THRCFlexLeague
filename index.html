@@ -438,13 +438,7 @@
   </div>
 
   <script>
-    // =========================================================================
-    // NO-CODE GOOGLE SHEETS CONNECTION (Via SheetDB.io — Free, No Apps Script!)
-    // 1. Go to https://sheetdb.io -> Sign in with Google -> "Create New API"
-    // 2. Paste the URL of your Google Sheet and copy your SheetDB API URL.
-    // 3. Paste that URL below (e.g. "https://sheetdb.io/api/v1/abc123xyz"):
-    // =========================================================================
-    const SHEET_API_URL = https://sheetdb.io/api/v1/rdhjza85hvo46;
+    const SHEET_API_URL = "https://sheetdb.io/api/v1/rdhjza85hvo46";
 
     const STORAGE_KEY = "tustin_hills_winter_2027_entries";
 
@@ -639,7 +633,8 @@
 
     document.getElementById("copySummaryBtn").addEventListener("click", () => {
       const text = summaryDetails.innerText;
-      navigator.clipboard.writeText(`Tustin Hills Tennis Ladders 2027 — Registration Summary\n${text}`);
+      navigator.clipboard.writeText(`Tustin Hills Tennis Ladders 2027 — Registration Summary
+${text}`);
       const btn = document.getElementById("copySummaryBtn");
       btn.textContent = "Copied!";
       setTimeout(() => btn.textContent = "Copy Confirmation Summary", 2000);
@@ -693,7 +688,8 @@
         e.registrationId, e.submittedAt, e.fullName, e.email, e.phone,
         e.contactMethod, e.membership, e.divisions, e.doublesPartner, e.skillTier, e.notes
       ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-      const csv = [headers.join(","), ...rows].join("\n");
+      const csv = [headers.join(","), ...rows].join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
